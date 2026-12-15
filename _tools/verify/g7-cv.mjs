@@ -1,41 +1,27 @@
-// G7 — CV PDFs (EN + PT + ES): A4, <= 2 pages, embedded fonts, real selectable text (no letter-spacing artefacts),
-// section order, link annotations, metadata + language, alias, and EN/PT/ES structural parity.
+// G7 — CV PDFs (EN + PT + ES): A4, <= 2 pages, embedded fonts, real selectable text, section order, link annotations, metadata + language, alias,
+// and EN/PT/ES structural parity. ATS safety is checked three ways because parsers disagree: pdftotext in raw (text stream), layout and default
+// (layout analysis) modes, plus measurements that catch what pdftotext hides from pypdf/pdfminer-style parsers (see pdf_inspect.py):
+// ligature characters in the text layer, letter-spacing, and column-like gaps inside a line (right-aligned dates, tables).
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { Gate } from './lib/report.mjs';
-import { fmt } from './lib/dates.mjs';
+import { range } from './lib/dates.mjs';
 import { ROOT, TOOLS, readJson, pdfText, LANGS } from './lib/common.mjs';
 import { CV_FILES } from './g3-facts.mjs';
 
 export const id = 'G7';
 
 const SECTIONS = {
-  en: ['Summary', 'Career path', 'Core competencies', 'Experience', 'Education', 'Certifications', 'Talks & research', 'Languages'],
-  pt: ['Resumo', 'Trajetória', 'Competências', 'Experiência', 'Formação', 'Certificações', 'Palestras e pesquisa', 'Idiomas'],
-  es: ['Resumen', 'Trayectoria', 'Competencias', 'Experiencia', 'Formación', 'Certificaciones', 'Charlas e investigación', 'Idiomas'],
+  en: ['Summary', 'Core competencies', 'Experience', 'Education', 'Certifications', 'Talks & research', 'Languages'],
+  pt: ['Resumo', 'Competências', 'Experiência', 'Formação', 'Certificações', 'Palestras e pesquisa', 'Idiomas'],
+  es: ['Resumen', 'Competencias', 'Experiencia', 'Formación', 'Certificaciones', 'Charlas e investigación', 'Idiomas'],
 };
 const sha = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 
 function inspect(file) {
-  const py = `
-import json, sys, fitz
-d = fitz.open(sys.argv[1])
-cat = d.pdf_catalog()
-out = {
-  'pages': d.page_count,
-  'size': [round(d[0].rect.width), round(d[0].rect.height)],
-  'meta': d.metadata,
-  'lang': d.xref_get_key(cat, 'Lang')[1],
-  'tagged': d.xref_get_key(cat, 'StructTreeRoot')[0] != 'null',
-  'fonts': [[f[3], f[1]] for p in d for f in p.get_fonts(full=True)],
-  'links': [l.get('uri') for p in d for l in p.get_links() if l.get('uri')],
-  'chars': sum(len(p.get_text()) for p in d),
-  'images': sum(len(p.get_images()) for p in d),
-}
-print(json.dumps(out))`;
-  return JSON.parse(execFileSync('python', ['-I', '-c', py, file], { encoding: 'utf8' }));
+  return JSON.parse(execFileSync('python', ['-I', path.join(TOOLS, 'pdf_inspect.py'), file], { encoding: 'utf8' }));
 }
 
 export async function run() {
@@ -50,6 +36,7 @@ export async function run() {
     const info = inspect(file);
     const raw = pdfText(file, 'raw');
     const layout = pdfText(file, 'layout');
+    const physical = pdfText(file, 'physical');
     texts[lang] = raw;
 
     g.check(fs.readFileSync(file).subarray(0, 5).toString() === '%PDF-', `[${L}] is a PDF`);
@@ -63,7 +50,12 @@ export async function run() {
     // text extraction health (what an ATS sees)
     const spaced = raw.match(/(?:\b\w\b ){6,}/);
     g.check(!spaced, `[${L}] no letter-spacing artefacts in extracted text (the old CV extracted as "C e l u l a r")`, spaced ? spaced[0] : '');
-    for (const [mode, t] of [['raw', raw], ['layout', layout]]) {
+    // what pypdf / pdfminer-style parsers see and pdftotext hides (measured in pdf_inspect.py)
+    g.check(info.ligatures === 0, `[${L}] no ligature characters in the text layer (a parser that does not expand fi/fl would not find "Airflow" or "Certification")`, `${info.ligatures} characters in U+FB00..U+FB06`);
+    g.check(info.oddChars.length === 0, `[${L}] only plain spaces in the text layer: no no-break space or invisible character (pdftotext hides them, pypdf/pdfminer pass them to the parser)`, info.oddChars.join(' '));
+    g.check(info.letterGap <= 0.35, `[${L}] no letter-spacing: widest gap between two letters of a word is ${info.letterGap} pt (tracked capitals extract as "E X P E R I E N C E")`, info.letterEx);
+    g.check(info.lineGap <= 20, `[${L}] no column gaps: on one line nothing sits more than 20 pt after the text before it (widest ${info.lineGap} pt; a right-aligned date is another column to a parser)`, info.lineEx);
+    for (const [mode, t] of [['raw', raw], ['layout', layout], ['default', physical]]) {
       let pos = -1; let ok = true; let at = '';
       for (const h of SECTIONS[lang]) {
         const i = t.toUpperCase().indexOf(h.toUpperCase(), pos + 1);
@@ -89,15 +81,15 @@ export async function run() {
       }
     }
     g.check(orderBad.length === 0, `[${L}] reading order inside roles is title → intro → bullets → technologies (what an ATS parses)`, orderBad.slice(0, 5).join('\n'));
-    // reading order of the WHOLE document in the raw text stream (what an ATS reads): a marker from every block, strictly increasing
-    {
+    // reading order of the WHOLE document, in the raw text stream and in poppler's layout analysis (the two ways an ATS reads a PDF): a marker from every block, strictly increasing
+    for (const [mode, text] of [['raw', raw], ['default', physical]]) {
       const s = src[lang];
-      const flatAll = raw.replace(/\s+/g, ' ');
+      const flatAll = text.replace(/\s+/g, ' ');
       const up = flatAll.toUpperCase();
       const lastCo = s.experience[s.experience.length - 1].company;
       const marks = [
         ['summary heading', s.labels.summary.toUpperCase(), up], ['summary text', s.summary.slice(0, 30), flatAll], ['key numbers', s.highlights[0].label.slice(0, 12), flatAll],
-        ['career path heading', s.labels.path.toUpperCase(), up], ['competencies heading', s.labels.competencies.toUpperCase(), up], ['first competency', s.competencies[0].label, flatAll],
+        ['competencies heading', s.labels.competencies.toUpperCase(), up], ['first competency', s.competencies[0].label, flatAll],
         ['experience heading', s.labels.experience.toUpperCase(), up], ['first employer', s.experience[0].company, flatAll], ['last employer', lastCo, flatAll],
         ['education heading', s.labels.education.toUpperCase(), up], ['first school', s.education[0].school, flatAll],
         ['certifications heading', s.labels.certifications.toUpperCase(), up], ['first certification', s.certifications[0].title, flatAll], ['selected courses', s.labels.courses, flatAll],
@@ -110,26 +102,38 @@ export async function run() {
         if (i < 0 || i < p) { bad.push(name); break; }
         p = i;
       }
-      g.check(bad.length === 0, `[${L}] the whole document reads in order in the text stream (summary → key numbers → career path → competencies → experience → education → certifications → talks → languages)`, 'out of order at: ' + bad.join(', '));
+      g.check(bad.length === 0, `[${L}] the whole document reads in order in ${mode === 'raw' ? 'the text stream' : 'layout-analysis extraction'} (summary → key numbers → competencies → experience → education → certifications → talks → languages)`, 'out of order at: ' + bad.join(', '));
     }
-    // chronology: everything is newest-first, and the career path reads oldest-first and comes from the experience data
+    // chronology: everything is newest-first
     {
       const s = src[lang];
       const end = (x) => (x.end === 'present' || !x.end ? '9999-99' : x.end);
       const desc = (arr, key) => arr.every((x, i) => i === 0 || key(arr[i - 1]) >= key(x));
       g.check(desc(s.experience, (co) => end(co) + '|' + co.start) && s.experience.every((co) => desc(co.roles, (r) => r.start + '|' + end(r))), `[${L}] employers and roles are listed newest first`);
       g.check(desc(s.education, (e) => end(e)) && desc(s.certifications, (x) => x.date) && desc(s.talks, (x) => end(x) + '|' + x.start), `[${L}] education, certifications and talks are listed newest first (certifications: ${s.certifications.map((x) => x.date).join(' > ')})`);
-      const nodes = s.experience.filter((co) => !co.concurrent).flatMap((co) => co.roles.map((r) => ({ start: r.start, title: r.title.replace(/\s*\([^)]*\)/, ''), company: co.company }))).sort((a, b) => (a.start < b.start ? -1 : 1));
-      const f2 = raw.replace(/\s+/g, ' ');
-      const a0 = f2.toUpperCase().indexOf(s.labels.path.toUpperCase()), a1 = f2.toUpperCase().indexOf(s.labels.competencies.toUpperCase(), a0);
-      const seg = a0 >= 0 && a1 > a0 ? f2.slice(a0, a1) : '';
-      let at = 0, okPath = seg.length > 0;
-      for (const n of nodes) { const i = seg.indexOf(fmt(n.start, lang), at); const j = i < 0 ? -1 : seg.indexOf(n.title, i); if (i < 0 || j < 0) { okPath = false; break; } at = j; }
-      g.check(okPath && nodes.length >= 5, `[${L}] the career path in the PDF lists ${nodes.length} roles from ${fmt(nodes[0].start, lang)} to ${fmt(nodes[nodes.length - 1].start, lang)}, oldest first, built from the experience data`, seg.slice(0, 200));
+      // no separate "career path" block: it repeated every role with only a start date, which a parser can read as extra, undated jobs
+      g.check(!/career path|trajet[oó]ria|trayectoria/i.test(raw), `[${L}] no duplicated "career path" job list next to the experience section`);
       const overlap = (a, b) => a.start <= end(b) && b.start <= end(a);
       const flagged = s.experience.filter((co) => co.concurrent);
       g.check(flagged.every((co) => co.note && raw.replace(/\s+/g, ' ').includes(co.note) && s.experience.some((o) => o !== co && !o.concurrent && overlap(co, o))), `[${L}] a role marked as running alongside another employer really overlaps it in time and says so (${flagged.map((c) => c.note).join('; ')})`);
-      g.check((s.highlights || []).length === 6 && s.highlights.every((h) => raw.includes(h.value)), `[${L}] the key-numbers strip shows its 6 figures (${(s.highlights || []).map((h) => h.value).join(' ')})`);
+      g.check((s.highlights || []).length === 6 && s.highlights.every((h) => raw.includes(h.value)), `[${L}] the key-numbers line shows its 6 figures (${(s.highlights || []).map((h) => h.value).join(' ')})`);
+      // every figure is followed by its own label, and every date sits on the line of its title, in BOTH extraction orders: the old layout listed the
+      // six numbers and then the six labels, and put education/certification/talk dates after the whole section (right-aligned column)
+      const inline = (s.highlights || []).map((h) => `${h.value} ${h.label}`);
+      for (const co of s.experience) { inline.push(`${co.company}${co.note ? ` (${co.note})` : ''} | ${range(co.start, co.end, lang)}`); for (const r of co.roles) inline.push(`${r.title} | ${range(r.start, r.end, lang)}`); }
+      for (const e of s.education) inline.push(`${e.school} — ${e.degree} | ${range(e.start, e.end, lang)}`);
+      for (const x of s.certifications) inline.push(`${x.title} — ${x.issuer} | ${range(x.date, undefined, lang)}`);
+      for (const x of s.talks) inline.push(`${x.title} | ${range(x.start, x.end, lang)}`);
+      inline.push(s.languages.map((x) => `${x.name} — ${x.level}`).join('; '));
+      for (const [mode, text] of [['text stream', raw], ['layout analysis', physical]]) {
+        const flatText = text.replace(/\s+/g, ' ');
+        const lost = inline.filter((t) => !flatText.includes(t));
+        g.check(lost.length === 0, `[${L}] in the ${mode} every date stays on its title's line, every key figure keeps its label and the languages are separated (${inline.length} entries)`, lost.slice(0, 4).join('\n'));
+      }
+    }
+    {
+      const [first, second, third] = raw.split('\n').map((x) => x.trim());
+      g.check(first === src[lang].name && second === src[lang].headline && third.startsWith(src[lang].location), `[${L}] the header reads name, then title alone, then location and phone on their own line`, [first, second, third].join(' / '));
     }
     g.check(/^Franklin Ferreira/m.test(raw) && raw.includes('Staff Data Engineer'), `[${L}] name and title are the first lines`);
     g.check(!/\b(Cientista de Dados e Arquiteto|Data Group Lead)\b/.test(raw), `[${L}] no stale titles`);
@@ -139,6 +143,17 @@ export async function run() {
     const missing = want.filter((u) => !info.links.includes(u));
     g.check(missing.length === 0, `[${L}] clickable links present (email, LinkedIn, GitHub, portfolio)`, `missing: ${missing.join(', ')}; found: ${info.links.join(', ')}`);
 
+    // phone (owner decision 2026-12-14): only the CVs carry it; one value in every language, in the text stream and as a tel: link, and no other phone-shaped number
+    {
+      const ph = src[lang].contact.phone || '';
+      const digits = (s) => s.replace(/\D/g, '');
+      const flatPh = raw.replace(/\s+/g, ' ');
+      g.check(!!ph && digits(ph) === digits(src.en.contact.phone || '') && src[lang].contact.phoneUrl === `tel:+${digits(ph)}`, `[${L}] the phone number is the same in every CV source and its tel: link matches it`, `${ph} / ${src[lang].contact.phoneUrl}`);
+      g.check(!!ph && flatPh.includes(ph), `[${L}] the phone number is in the PDF text (what an ATS reads)`);
+      g.check(!!ph && info.links.includes(src[lang].contact.phoneUrl), `[${L}] the phone number is a clickable tel: link`, info.links.join(', '));
+      const shapes = [...flatPh.matchAll(/\(?\b\d{2}\)?[\s.-]?9[\s.-]?\d{4}[\s.-]?\d{4}\b/g)].map((m) => digits(m[0]));
+      g.check(shapes.length === 1 && '55' + shapes[0] === digits(ph), `[${L}] the PDF holds exactly one Brazilian mobile number and it is the owner's`, shapes.join(', '));
+    }
     // metadata
     g.check(info.meta.title === src[lang].pdfTitle && info.meta.author === 'Franklin Ferreira' && !!info.meta.subject && !!info.meta.keywords, `[${L}] metadata: title/author/subject/keywords set`, JSON.stringify(info.meta));
     g.check(info.lang.replace(/[()]/g, '') === src[lang].htmlLang, `[${L}] document language tag is ${src[lang].htmlLang}`, info.lang);
@@ -159,7 +174,7 @@ export async function run() {
     highlights: (c.highlights || []).map((h) => h.value),
     courses: (c.courses || []).length,
     concurrent: c.experience.map((co) => !!co.concurrent),
-    talks: c.talks.map((x) => [x.start, x.end || null]),
+    talks: c.talks.map((x) => [x.start, x.end || null, !!x.detail]),
     languages: c.languages.length,
   });
   const numbers = (c) => JSON.stringify([(c.highlights || []).map((h) => h.value), c.experience.flatMap((x) => x.roles.flatMap((r) => [r.intro || '', ...r.bullets])).map((s) => (s.match(/[~>]?\d+(?:[.,]\d+)?[+%x]?/g) || []).join(' '))]);

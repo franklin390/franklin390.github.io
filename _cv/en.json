@@ -3,13 +3,15 @@
   "htmlLang": "en",
   "pdfTitle": "Franklin Ferreira — Staff Data Engineer — CV",
   "pdfSubject": "Curriculum vitae of Franklin Ferreira, Staff Data Engineer",
-  "pdfKeywords": "Staff Data Engineer, Data Architecture, Big Data, Data warehouse, Lakehouse, Data Governance, FinOps, Apache Spark, Databricks, dbt, Apache Airflow, Amazon Redshift, AWS, SQL, Python, Machine Learning, Generative AI",
+  "pdfKeywords": "Staff Data Engineer, Data Architecture, Big Data, Data warehouse, Lakehouse, Data Governance, FinOps, Apache Spark, Databricks, dbt, Apache Airflow, Amazon Redshift, AWS, SQL, Python, Machine Learning, Generative AI, RAG, Vector Databases, Agentic AI, Real-time Data, Event-driven Data, AI-assisted Development",
   "name": "Franklin Ferreira",
   "headline": "Staff Data Engineer",
   "tagline": "Data Architecture · Big Data · Governance · FinOps · ML & Generative AI",
   "location": "Brazil · Remote/Global",
   "contact": {
     "email": "franklinfs390@gmail.com",
+    "phone": "+55 (21) 9 9509-9322",
+    "phoneUrl": "tel:+5521995099322",
     "linkedin": "linkedin.com/in/franklinfs390",
     "linkedinUrl": "https://www.linkedin.com/in/franklinfs390/",
     "github": "github.com/franklin390",
@@ -26,10 +28,9 @@
     "languages": "Languages",
     "talks": "Talks & research",
     "technologies": "Technologies:",
-    "path": "Career path",
     "courses": "Selected courses"
   },
-  "summary": "Staff Data Engineer and data architect. I design the data architecture a whole company runs on, from warehouse to lakehouse, from batch to streaming, from classic machine learning to generative AI: more than 50% lower platform cost and ~3x fewer incidents. Still hands-on, with a technical team of 15+ people across Brazil and Romania.",
+  "summary": "Staff Data Engineer and data architect. I design the data architecture a whole company runs on, from warehouse to lakehouse, from batch to real-time and event-driven pipelines, from classic machine learning to generative AI with RAG and agentic AI backends. Still hands-on, with a technical team of 15+ people.",
   "competencies": [
     {
       "label": "Architecture & platforms",
@@ -37,15 +38,15 @@
     },
     {
       "label": "Engineering",
-      "items": "Python, PySpark, SQL, dbt, Apache Airflow, data pipelines, AWS, Terraform, Docker, Kubernetes, GitHub Actions, CI/CD"
+      "items": "Python, PySpark, SQL, dbt, Apache Airflow, data pipelines (batch, real-time and event-driven), AWS, Terraform, Docker, Kubernetes, GitHub Actions, CI/CD"
     },
     {
       "label": "Governance & reliability",
       "items": "Data governance, data catalogs (Unity Catalog, AWS Glue Data Catalog, Hive Metastore), data quality, LGPD, observability, FinOps"
     },
     {
-      "label": "Data apps & AI",
-      "items": "Streamlit, Metabase, Google Analytics 4, machine learning, generative AI (Lovable)"
+      "label": "AI & data apps",
+      "items": "Generative AI, RAG pipelines, vector databases, agentic AI backends, AI-assisted development (Cursor, Lovable, OpenAI, Anthropic), machine learning, Streamlit, Metabase"
     },
     {
       "label": "Leadership",
@@ -205,7 +206,8 @@
       "start": "2021-12"
     },
     {
-      "title": "Undergraduate research at UEZO: recognition and detection techniques; edge-detection optimization for cells",
+      "title": "Undergraduate research at UEZO",
+      "detail": "Recognition and detection techniques; edge-detection optimization for cells.",
       "start": "2018-08",
       "end": "2019-08"
     }

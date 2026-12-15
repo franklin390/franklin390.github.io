@@ -1,6 +1,9 @@
 """Post-process a Chrome-printed CV PDF: Title/Author/Subject/Keywords + document language (/Lang).
 Usage: python -I pdf_meta.py <in.pdf> <out.pdf> <lang> <title> <subject> <keywords>"""
 import sys
+import warnings
+
+warnings.filterwarnings("ignore")  # the `cryptography` package warns about old Pythons on every import of pypdf
 from pypdf import PdfReader, PdfWriter
 from pypdf.generic import NameObject, TextStringObject
 

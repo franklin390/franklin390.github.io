@@ -9,7 +9,7 @@ cd _tools
 npm install
 ```
 
-Requirements: Node 24, Python 3 with `pypdf` and `PyMuPDF`, `pdftotext` (ships with Git for Windows, or install poppler) and Google Chrome (the tests drive the installed Chrome through Playwright, so no browser is downloaded).
+Requirements: Node 24, Python 3 with `pypdf`, `PyMuPDF` and `pdfminer.six` (`python -m pip install pypdf PyMuPDF pdfminer.six==20250324`; G18 reads the CVs with all three), `pdftotext` (ships with Git for Windows, or install poppler) and Google Chrome (the tests drive the installed Chrome through Playwright, so no browser is downloaded).
 
 ## Everyday workflow
 
@@ -20,7 +20,7 @@ Requirements: Node 24, Python 3 with `pypdf` and `PyMuPDF`, `pdftotext` (ships w
 | Change a role or course date | `index.html` (`data-date`) or `_tools/facts/training.json` | `npm run build:site` |
 | Add or remove a course, certification or project | `_tools/facts/training.json` + the `train.*` / `projects.*` keys in the three dictionaries | `npm run build:site` |
 | Use a new icon (Font Awesome) or a character that was not in the text yet (another alphabet, a symbol) | just write the `fa-...` class or the text | `npm run build:site` (regenerates the icon CSS **and** the reduced woff2 fonts) |
-| Change a CV | `_cv/en.json`, `_cv/pt.json` and `_cv/es.json` | `npm run build:cv` (close the PDF in your reader first: Windows locks an open file) |
+| Change a CV | `_cv/en.json`, `_cv/pt.json` and `_cv/es.json` | `npm run build:cv` (close the PDF in your reader first: Windows locks an open file), then `npm run verify:cv` (ledger, keywords, PDF structure and the ATS simulation) |
 | Change a fact (role, date, metric) | the LinkedIn export first, then `_tools/facts/facts.json` (it includes the `en`/`pt`/`es` patterns of each fact) | `npm run verify` |
 | Add or change a "Selected work" card | data in `_tools/facts/cases.json` (a decision card uses `blocks` and `wide: true`), texts in `js/i18n/*.js` (`case.<key>.*`), and, if the fact came from the owner and not from LinkedIn, a claim with `source: "owner"` in `facts/facts.json` | `npm run build:site` and `npm run verify` (G4 counts the cards: currently 12) |
 | Change the CSS without changing the look (variables, clean-up) | `css/staff.css` and `css/main.css`: the brand colours live only in `:root` (`--brand*` and `--gray-*` variables) | `node pixel-snap.mjs before`, change, `node pixel-snap.mjs after`, then `node pixel-snap.mjs --diff before after 3` (compares every section at 3 widths and 3 languages, pixel by pixel; the `3` tolerates the 1-level colour noise of the background gradient) |
@@ -35,7 +35,7 @@ Requirements: Node 24, Python 3 with `pypdf` and `PyMuPDF`, `pdftotext` (ships w
 ## Verification
 
 ```bash
-npm run verify        # all gates (G0 to G17), about 15 min, writes out/report.md
+npm run verify        # all gates (G0 to G18), about 15 min, writes out/report.md
 npm run verify:fast   # no browser, about 30 s
 npm run verify:links  # external links only (needs a normal internet connection)
 node verify/selftest.mjs   # injects defects on purpose and requires the gates to fail
@@ -50,7 +50,7 @@ node verify/selftest.mjs   # injects defects on purpose and requires the gates t
 | G4 | The EN/PT/ES buttons (position, click, URL, persistence, keyboard, `file://`, no JS, blocked storage), navigation bar, hover and click of the impact numbers, clean console, the 5 carousels (slides, pagination, language switch), collapsible lists and the phone folds, hero layout at several screen sizes, modals, counters |
 | G5 | Layout: PT and ES expansion vs EN, clipped text, page weight |
 | G6 | External links respond; PDFs are valid |
-| G7 | CVs: A4, at most 2 pages, embedded fonts, text extractable **in the right order across the whole document** (the text stream order is what an ATS reads), chronological order of everything, career path derived from the experience, links, metadata, EN/PT/ES parity |
+| G7 | CVs: A4, at most 2 pages, embedded fonts, text extractable **in the right order across the whole document** in both the text stream and poppler's layout analysis, every date on the same line as its title, no ligature characters, no letter-spacing, no column-like gaps inside a line (`pdf_inspect.py` measures what pypdf/pdfminer-style parsers see and pdftotext hides), no duplicated career-path block, chronological order of everything, links, metadata, EN/PT/ES parity |
 | G8 | Accessibility (axe-core, WCAG 2.2 AA) and SEO: a single `<h1>` (the name) and sections as `<h2>`, title and description lengths, no image above 250 KB, first load on a phone under 1400 KB |
 | G9 | EN, PT-BR and ES spelling (with "canaries" that prove the checker still sees errors) |
 | G10 | Nothing from the old site was lost; certificate dates checked against the PDFs |
@@ -61,13 +61,14 @@ node verify/selftest.mjs   # injects defects on purpose and requires the gates t
 | G15 | Performance: no script in the `<head>`, no `@import`, reduced woff2 fonts that are up to date, GTM only after load, a 4 s safety net for the preloader, one small SVG background, carousels without clipped text (measured again after fonts), and byte and time budgets on a slow-4G phone (`perf.mjs`) |
 | G16 | Design: page-height budget per width and language, text size floors (nothing under 11 px; running text of cards, dates and captions with their own floors), at most 20% of the text under 14 px on a phone, 44 px main controls (24 px for all, with a documented exception for links inside lists), a visible focus ring on every Tab stop, contrast of 4.5:1 (3:1 for large text) measured against solid backgrounds, one line-icon family in the cards, one look for the skill chips, and the brand colours defined once as CSS variables. Budgets only go down |
 | G17 | GitHub Pages readiness: every file the pages, styles and sitemap ask for exists with the exact capitalisation of its real name, nothing the site uses sits under a `_` or `.` folder (Jekyll does not publish those), everything is in git (or would be added by `git add -A`), no `.nojekyll`, no front matter, every markdown file outside `_` folders (the root `README.md`) is listed under `exclude` in `_config.yml` (otherwise Jekyll would publish it as a page), and sizes are within the limits. `node unused-files.mjs` lists files that nothing uses any more |
+| G18 | ATS simulation: the 3 CVs are read by 6 independent extractors (pdftotext raw, layout and reading order, pypdf, PyMuPDF, pdfminer.six) through a plain resume parser (`ats_sim.py`) and compared with `_cv/*.json`: the name is the first line, e-mail and phone are found, the section headings are standalone lines in order and carry names an ATS recognises, **every dated entry has its title and date on one line** (a title that wraps leaves its date on a line of its own and a parser pairs it with the wrong words), and the languages line and every listed skill read as plain words. G7 checks the PDF's typography; G18 checks what a parser actually gets out of it |
 
 ## Private inputs
 
 `_tools/fixtures/` is ignored by git and holds what must not be public:
 
 - `linkedin-profile.pdf`: the LinkedIn export that the fact ledger is checked against (gate G0 needs it).
-- `private-forbidden.json`: exact private values (phone, birth date, legal name) that no published file may contain. Gate G1 only warns when it is missing; without it only the generic shapes are checked.
+- `private-forbidden.json`: exact private values (phone, birth date, legal name) that no published site file may contain (the phone number is allowed in the CV PDFs only, and G7 checks that it is the same everywhere and that no other Brazilian mobile number appears there). Gate G1 only warns when it is missing; without it only the generic shapes are checked.
 
 Back this folder up somewhere safe: it is not in the repository.
 

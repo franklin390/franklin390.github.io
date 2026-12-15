@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import { chromium } from '@playwright/test';
 import { ROOT, TOOLS, OUT, readJson } from './verify/lib/common.mjs';
-import { range, fmt } from './verify/lib/dates.mjs';
+import { range } from './verify/lib/dates.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -17,38 +17,40 @@ export function renderHtml(c) {
   const k = c.contact;
   const exp = c.experience.map((co) => `
   <div class="company">
-    <div class="company-head"><span class="co-left"><span class="company-name">${esc(co.company)}</span>${co.note ? `<span class="co-note">${esc(co.note)}</span>` : ''}</span><span class="dates">${d(co.start, co.end)}</span></div>
+    <div class="company-head"><span class="company-name">${esc(co.company)}</span>${co.note ? ` <span class="co-note">(${esc(co.note)})</span>` : ''} <span class="when">| ${d(co.start, co.end)}</span></div>
     ${co.roles.map((r) => `
     <div class="role">
-      <div class="role-head"><span class="role-title">${esc(r.title)}</span><span class="dates">${d(r.start, r.end)}</span></div>
+      <div class="role-head"><span class="role-title">${esc(r.title)}</span> <span class="when">| ${d(r.start, r.end)}</span></div>
       ${r.intro ? `<p class="intro">${esc(r.intro)}</p>` : ''}
       <ul class="b">${r.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>
       ${r.tech ? `<p class="tech"><b>${esc(c.labels.technologies)}</b> ${esc(r.tech)}</p>` : ''}
     </div>`).join('')}
   </div>`).join('');
-  // career path: every role of the main employers, oldest first (built from the experience data, so it can never drift from it)
-  const pathNodes = c.experience.filter((co) => !co.concurrent)
-    .flatMap((co) => co.roles.map((r) => ({ start: r.start, title: r.title, company: co.company })))
-    .sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : 0));
-  const pathHtml = `<ol class="path">${pathNodes.map((n, i) => `<li${i === pathNodes.length - 1 ? ' class="now"' : ''}><span class="p-date">${esc(fmt(n.start, L))}</span><span class="p-title">${esc(n.title.replace(/\s*\([^)]*\)/, ''))}</span><span class="p-co">${esc(n.company)}</span></li>`).join('')}</ol>`;
-  const kpis = c.highlights ? `<ul class="kpis">${c.highlights.map((h) => `<li><span class="n">${esc(h.value)}</span><span class="l">${esc(h.label)}</span></li>`).join('')}</ul>` : '';
+  // The last word of a title and its "| date" form one unbreakable unit, so a wrapped line never starts with a lone "|". Plain spaces plus white-space:nowrap:
+  // a no-break space (U+00A0) would reach pypdf/pdfminer as that very character, glued to the title ("Engineering | Jul 2022").
+  const bind = (text, when) => { const i = text.lastIndexOf(' '); return `${i < 0 ? '' : esc(text.slice(0, i)) + ' '}<span class="nb">${esc(text.slice(i + 1))} <span class="when">| ${when}</span></span>`; };
+  // No "career path" strip: it repeated every role with only a start date, and a parser can read each of its cells as a separate (undated) job.
+  // key numbers as one paragraph: every figure is followed by its own label, in the text stream and in layout-based extraction alike
+  // rows of two, so a line never ends with a dangling separator (three per row does not fit the longer PT/ES labels)
+  const kpiRow = (hs) => hs.map((h) => `<span class="k"><span class="n">${esc(h.value)}</span> ${esc(h.label)}</span>`).join(' <span class="sep">|</span> ');
+  const kpis = c.highlights ? `<p class="kpis">${c.highlights.reduce((rows, h, i) => { (i % 2 ? rows[rows.length - 1] : rows[rows.push([]) - 1]).push(h); return rows; }, []).map(kpiRow).join('<br>')}</p>` : '';
   return `<!doctype html>
 <html lang="${c.htmlLang}"><head><meta charset="utf-8"><title>${esc(c.pdfTitle)}</title><style>${css}</style></head>
 <body>
 <header class="cv-head">
   <h1>${esc(c.name)}</h1>
-  <div class="headline-row"><p class="headline">${esc(c.headline)}</p><span class="loc">${esc(c.location)}</span></div>
+  <p class="headline">${esc(c.headline)}</p>
+  <p class="loc"><span>${esc(c.location)}</span>${k.phone ? `<span><a href="${esc(k.phoneUrl)}">${esc(k.phone)}</a></span>` : ''}</p>
   <p class="tagline">${esc(c.tagline)}</p>
   <p class="contact"><span><a href="mailto:${k.email}">${k.email}</a></span><span><a href="${k.linkedinUrl}">${k.linkedin}</a></span><span><a href="${k.githubUrl}">${k.github}</a></span><span><a href="${k.portfolioUrl}">${k.portfolio}</a></span></p>
 </header>
 <section><h2>${esc(c.labels.summary)}</h2><p class="summary">${esc(c.summary)}</p>${kpis}</section>
-<section><h2>${esc(c.labels.path)}</h2>${pathHtml}</section>
 <section><h2>${esc(c.labels.competencies)}</h2><ul class="comp">${c.competencies.map((x) => `<li><b>${esc(x.label)}:</b> ${esc(x.items)}</li>`).join('')}</ul></section>
 <section><h2>${esc(c.labels.experience)}</h2>${exp}</section>
-<section><h2>${esc(c.labels.education)}</h2>${c.education.map((e) => `<div class="edu"><span class="l"><b>${esc(e.school)}</b> — ${esc(e.degree)}</span><span class="dates">${d(e.start, e.end)}</span></div>`).join('')}</section>
-<section><h2>${esc(c.labels.certifications)}</h2>${c.certifications.map((x) => `<div class="cert"><span class="l"><b>${esc(x.title)}</b> — <span class="small">${esc(x.issuer)}</span></span><span class="dates">${d(x.date)}</span></div>${x.desc ? `<p class="cert-desc">${esc(x.desc)}</p>` : ''}`).join('')}${c.courses ? `<p class="courses"><b>${esc(c.labels.courses)}:</b> ${c.courses.map(esc).join('; ')}.</p>` : ''}</section>
-<section><h2>${esc(c.labels.talks)}</h2>${c.talks.map((x) => `<div class="talk"><span class="l">${esc(x.title)}</span><span class="dates">${d(x.start, x.end)}</span></div>`).join('')}</section>
-<section><h2>${esc(c.labels.languages)}</h2><div class="lang-row">${c.languages.map((x) => `<span><b>${esc(x.name)}</b> — ${esc(x.level)}</span>`).join('')}</div></section>
+<section><h2>${esc(c.labels.education)}</h2>${c.education.map((e) => `<div class="edu"><b>${esc(e.school)}</b> — ${bind(e.degree, d(e.start, e.end))}</div>`).join('')}</section>
+<section><h2>${esc(c.labels.certifications)}</h2>${c.certifications.map((x) => `<div class="cert"><b>${esc(x.title)}</b> — <span class="small">${bind(x.issuer, d(x.date))}</span></div>${x.desc ? `<p class="cert-desc">${esc(x.desc)}</p>` : ''}`).join('')}${c.courses ? `<p class="courses"><b>${esc(c.labels.courses)}:</b> ${c.courses.map(esc).join('; ')}.</p>` : ''}</section>
+<section><h2>${esc(c.labels.talks)}</h2>${c.talks.map((x) => `<div class="talk">${bind(x.title, d(x.start, x.end))}</div>${x.detail ? `<p class="cert-desc">${esc(x.detail)}</p>` : ''}`).join('')}</section>
+<section><h2>${esc(c.labels.languages)}</h2><p class="lang-row">${c.languages.map((x) => `<span><b>${esc(x.name)}</b> — ${esc(x.level)}</span>`).join('; ')}</p></section>
 </body></html>`;
 }
 

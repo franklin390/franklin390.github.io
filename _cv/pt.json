@@ -3,13 +3,15 @@
   "htmlLang": "pt-BR",
   "pdfTitle": "Franklin Ferreira — Staff Data Engineer — CV",
   "pdfSubject": "Currículo de Franklin Ferreira, Staff Data Engineer",
-  "pdfKeywords": "Staff Data Engineer, Arquitetura de Dados, Big Data, Data warehouse, Lakehouse, Governança de Dados, FinOps, Apache Spark, Databricks, dbt, Apache Airflow, Amazon Redshift, AWS, SQL, Python, Machine Learning, IA Generativa",
+  "pdfKeywords": "Staff Data Engineer, Arquitetura de Dados, Big Data, Data warehouse, Lakehouse, Governança de Dados, FinOps, Apache Spark, Databricks, dbt, Apache Airflow, Amazon Redshift, AWS, SQL, Python, Machine Learning, IA Generativa, RAG, Bancos de Dados Vetoriais, IA Agêntica, Dados em Tempo Real, Dados Orientados a Eventos, Desenvolvimento Assistido por IA",
   "name": "Franklin Ferreira",
   "headline": "Staff Data Engineer",
   "tagline": "Arquitetura de Dados · Big Data · Governança · FinOps · ML e IA Generativa",
   "location": "Brasil · Remoto/Global",
   "contact": {
     "email": "franklinfs390@gmail.com",
+    "phone": "+55 (21) 9 9509-9322",
+    "phoneUrl": "tel:+5521995099322",
     "linkedin": "linkedin.com/in/franklinfs390",
     "linkedinUrl": "https://www.linkedin.com/in/franklinfs390/",
     "github": "github.com/franklin390",
@@ -26,10 +28,9 @@
     "languages": "Idiomas",
     "talks": "Palestras e pesquisa",
     "technologies": "Tecnologias:",
-    "path": "Trajetória",
     "courses": "Cursos selecionados"
   },
-  "summary": "Staff Data Engineer e arquiteto de dados. Desenho a arquitetura de dados em que uma empresa inteira se apoia, do warehouse ao lakehouse, do batch ao streaming, do ML clássico à IA generativa: mais de 50% menos custo e ~3x menos incidentes. Continuo mão na massa, com um time técnico de 15+ pessoas entre o Brasil e a Romênia.",
+  "summary": "Staff Data Engineer e arquiteto de dados. Desenho a arquitetura de dados em que uma empresa inteira se apoia, do warehouse ao lakehouse, do batch ao tempo real e aos pipelines orientados a eventos, do ML clássico à IA generativa com RAG e backends de IA agêntica. Continuo mão na massa, com um time técnico de 15+ pessoas.",
   "competencies": [
     {
       "label": "Arquitetura e plataformas",
@@ -37,15 +38,15 @@
     },
     {
       "label": "Engenharia",
-      "items": "Python, PySpark, SQL, dbt, Apache Airflow, pipelines de dados, AWS, Terraform, Docker, Kubernetes, GitHub Actions, CI/CD"
+      "items": "Python, PySpark, SQL, dbt, Apache Airflow, pipelines de dados (batch, tempo real e orientados a eventos), AWS, Terraform, Docker, Kubernetes, GitHub Actions, CI/CD"
     },
     {
       "label": "Governança e confiabilidade",
       "items": "Governança de dados, catálogos de dados (Unity Catalog, AWS Glue Data Catalog, Hive Metastore), qualidade de dados, LGPD, observabilidade, FinOps"
     },
     {
-      "label": "Apps de dados e IA",
-      "items": "Streamlit, Metabase, Google Analytics 4, machine learning, IA generativa (Lovable)"
+      "label": "IA e apps de dados",
+      "items": "IA generativa, pipelines de RAG, bancos de dados vetoriais, backends de IA agêntica, desenvolvimento assistido por IA (Cursor, Lovable, OpenAI, Anthropic), machine learning, Streamlit, Metabase"
     },
     {
       "label": "Liderança",
@@ -205,7 +206,8 @@
       "start": "2021-12"
     },
     {
-      "title": "Iniciação científica na UEZO: técnicas de reconhecimento e detecção; otimização de detecção de bordas em células",
+      "title": "Iniciação científica na UEZO",
+      "detail": "Técnicas de reconhecimento e detecção; otimização de detecção de bordas em células.",
       "start": "2018-08",
       "end": "2019-08"
     }
