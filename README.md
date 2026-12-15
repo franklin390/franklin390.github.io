@@ -14,7 +14,7 @@ The site is plain static HTML, CSS and JavaScript served by GitHub Pages: no fra
 - **CVs as data.** The three CVs (`pdf/cv/`) are rendered from `_cv/{en,pt,es}.json` with headless Chrome: two A4 pages, one column, real selectable text (ATS friendly).
 - **Fast.** About 0.3 MB on first load, subset web fonts, WebP images, one 8 KB SVG background, no render-blocking script. Largest paint around 1.6 s on a simulated Slow 4G phone.
 - **Accessible.** axe-core checks, keyboard operation, visible focus on every control, contrast measured against solid backgrounds, 44 px touch targets for the main controls, reduced-motion support.
-- **Private by design.** The site text and the CVs contain no phone number, birth date, full legal name or city (the certificate PDFs are published as they were issued). Analytics only report from the real hostname and respect Global Privacy Control and Do Not Track.
+- **Private by design.** The site text contains no phone number, birth date, full legal name or city, and the CVs contain no birth date, legal name or city; the CV PDFs do carry a contact phone number, at the owner's request (the certificate PDFs are published as they were issued). Analytics only report from the real hostname and respect Global Privacy Control and Do Not Track.
 - **Verified.** 18 automated gates (G0 to G17) plus a mutation self-test that injects defects on purpose and requires the gates to catch them.
 
 ## Repository layout

@@ -18,7 +18,8 @@
     "build:og": "node build-og.mjs",
     "verify": "node verify/run-all.mjs",
     "verify:links": "node verify/run-all.mjs G6",
-    "verify:fast": "node verify/run-all.mjs G0 G1 G2 G3 G7 G9 G10",
+    "verify:fast": "node verify/run-all.mjs G0 G1 G2 G3 G7 G9 G10 G18",
+    "verify:cv": "node verify/run-all.mjs G3 G7 G12 G18",
     "screenshots": "node verify/shots.mjs 1280,375 en,pt",
     "build:gtm": "node build-gtm.mjs",
     "check:gtm-live": "node live-gtm-check.mjs"

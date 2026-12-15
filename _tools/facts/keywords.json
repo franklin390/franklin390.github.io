@@ -487,6 +487,108 @@
       ]
     },
     {
+      "id": "rag",
+      "level": "must",
+      "where": [
+        "cv"
+      ],
+      "en": [
+        "\\bRAG\\b"
+      ],
+      "pt": [
+        "\\bRAG\\b"
+      ],
+      "maxCv": 6,
+      "es": [
+        "\\bRAG\\b"
+      ]
+    },
+    {
+      "id": "vector-db",
+      "level": "must",
+      "where": [
+        "cv"
+      ],
+      "en": [
+        "vector databases"
+      ],
+      "pt": [
+        "bancos de dados vetoriais"
+      ],
+      "maxCv": 6,
+      "es": [
+        "bases de datos vectoriales"
+      ]
+    },
+    {
+      "id": "agentic",
+      "level": "must",
+      "where": [
+        "cv"
+      ],
+      "en": [
+        "agentic AI"
+      ],
+      "pt": [
+        "IA agêntica"
+      ],
+      "maxCv": 6,
+      "es": [
+        "IA agéntica"
+      ]
+    },
+    {
+      "id": "event-driven",
+      "level": "must",
+      "where": [
+        "cv"
+      ],
+      "en": [
+        "event-driven"
+      ],
+      "pt": [
+        "orientados a eventos"
+      ],
+      "maxCv": 6,
+      "es": [
+        "orientados a eventos"
+      ]
+    },
+    {
+      "id": "real-time",
+      "level": "must",
+      "where": [
+        "cv"
+      ],
+      "en": [
+        "real-time"
+      ],
+      "pt": [
+        "tempo real"
+      ],
+      "maxCv": 6,
+      "es": [
+        "tiempo real"
+      ]
+    },
+    {
+      "id": "ai-assisted-dev",
+      "level": "must",
+      "where": [
+        "cv"
+      ],
+      "en": [
+        "AI-assisted development"
+      ],
+      "pt": [
+        "desenvolvimento assistido por IA"
+      ],
+      "maxCv": 6,
+      "es": [
+        "desarrollo asistido por IA"
+      ]
+    },
+    {
       "id": "ml",
       "level": "must",
       "where": [
@@ -900,7 +1002,13 @@
       "metastore",
       "catalogs",
       "data catalog",
-      "data catalogs"
+      "data catalogs",
+      "rag",
+      "vector",
+      "vector databases",
+      "agentic",
+      "event-driven",
+      "ai-assisted"
     ]
   }
 }

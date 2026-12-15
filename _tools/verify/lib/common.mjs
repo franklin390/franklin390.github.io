@@ -32,7 +32,8 @@ export function norm(s) {
 }
 
 export function pdfText(pdfPath, mode = 'raw') {
-  const args = mode === 'layout' ? ['-layout'] : ['-raw'];
+  // raw = text stream order; layout = visual columns kept; physical = poppler's own reading-order analysis (what layout-based parsers do)
+  const args = mode === 'layout' ? ['-layout'] : mode === 'physical' ? [] : ['-raw'];
   return execFileSync('pdftotext', [...args, '-enc', 'UTF-8', pdfPath, '-'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 }
 

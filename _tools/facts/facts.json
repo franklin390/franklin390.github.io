@@ -36,10 +36,10 @@
     "publicPii": {
       "dateOfBirth": false,
       "fullLegalName": false,
-      "phone": false,
+      "phone": "cv-only",
       "city": false
     },
-    "source": "user-decision (2026-10-13)"
+    "source": "user-decision (2026-10-13); phone number allowed on the CV PDFs only (user, 2026-12-14)"
   },
   "companies": [
     {
@@ -872,6 +872,36 @@
       ]
     },
     {
+      "id": "ai-data-capabilities",
+      "source": "owner",
+      "confirmedOn": "2026-12-13",
+      "note": "Confirmed by the owner in chat (not in the LinkedIn export), in his reply to a recruiter's CV feedback: he has hands-on professional experience in RAG pipelines, vector databases, agentic AI backends, real-time and event-driven data pipelines, and AI-assisted development tools. He did NOT say in which role or company each one happened, which tools (no vector database, framework, queue or model was named besides Cursor, OpenAI and Anthropic from genai-details), which projects, what scale or which dates: the CV lists them as capabilities only (summary, competencies, PDF keywords). Do not attach them to a specific role, name a product or add numbers until he says so.",
+      "en": [
+        "RAG pipelines",
+        "vector databases",
+        "agentic AI backends",
+        "event-driven",
+        "AI-assisted development"
+      ],
+      "pt": [
+        "pipelines de RAG",
+        "bancos de dados vetoriais",
+        "backends de IA agêntica",
+        "orientados a eventos",
+        "desenvolvimento assistido por IA"
+      ],
+      "es": [
+        "pipelines de RAG",
+        "bases de datos vectoriales",
+        "backends de IA agéntica",
+        "orientados a eventos",
+        "desarrollo asistido por IA"
+      ],
+      "where": [
+        "cv"
+      ]
+    },
+    {
       "id": "why-databricks-details",
       "source": "owner",
       "confirmedOn": "2026-10-14",
@@ -1111,9 +1141,9 @@
     "_comment": "Stale or private strings. scope: site | cv | all. Checked against rendered text (EN and PT) and raw HTML/JSON-LD. Exact private values (phone, birth date) live in the git-ignored _tools/fixtures/private-forbidden.json and are merged in by loadFacts().",
     "patterns": [
       {
-        "re": "\\(?\\b\\d{2}\\)?[\\s.-]?9\\d{4}[\\s.-]?\\d{4}\\b",
-        "scope": "all",
-        "why": "Brazilian mobile phone number must not be public (user decision)"
+        "re": "\\(?\\b\\d{2}\\)?[\\s.-]?9[\\s.-]?\\d{4}[\\s.-]?\\d{4}\\b",
+        "scope": "site",
+        "why": "Brazilian mobile phone number must not be on the site (user decision; the CV PDFs carry it since 2026-12-14, G7 guards that)"
       },
       {
         "re": "data de nascimento|date of birth|\\bborn on\\b|\\bnascid[oa] em\\b",
