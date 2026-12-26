@@ -235,18 +235,18 @@
     },
     {
       "id": "es",
-      "level": "Professional Working",
-      "evidence": [
-        "Espanhol (Professional Working)"
-      ],
-      "levelPt": "Proficiência profissional de trabalho",
-      "levelEn": "Professional working",
+      "level": "Intermediate",
+      "levelPt": "Proficiência intermediária",
+      "levelEn": "Intermediate",
       "name": {
         "en": "Spanish",
         "pt": "Espanhol",
         "es": "Español"
       },
-      "levelEs": "Competencia profesional"
+      "levelEs": "Competencia intermedia",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: Spanish is intermediate (the LinkedIn profile already shows \"Nível intermediário\"). Supersedes \"Professional Working\" from the October export."
     }
   ],
   "skillsCore": {
@@ -304,8 +304,67 @@
       "DeepSeek",
       "GLM",
       "AWS Glue Data Catalog",
-      "Hive Metastore"],
-    "_ownerConfirmedNote": "Not in the LinkedIn export: confirmed by the owner on 2026-10-14 as tools used in production on the data platform (see claim stack-confirmed). G3 allows these as skill tags; G0 does not look for them in the PDF."
+      "Hive Metastore",
+      "Medallion architecture",
+      "Data contracts",
+      "Data lineage",
+      "Apache Iceberg",
+      "Delta Live Tables",
+      "Databricks Asset Bundles",
+      "Liquid Clustering",
+      "Databricks SQL",
+      "Databricks Apps",
+      "Kafka",
+      "OpenMetadata",
+      "Amazon S3",
+      "Amazon Athena",
+      "AWS Glue",
+      "Amazon EMR",
+      "AWS Lambda",
+      "Amazon ECS and EKS",
+      "Amazon Kinesis",
+      "AWS DMS",
+      "Airbyte",
+      "Fivetran",
+      "FastAPI",
+      "Flask",
+      "Looker",
+      "Tableau",
+      "Lightdash",
+      "Amazon QuickSight",
+      "Databricks dashboards",
+      "Great Expectations",
+      "dbt tests and Elementary",
+      "RBAC and ABAC",
+      "Grafana",
+      "On-call and post-mortems",
+      "Claude Code",
+      "Claude skills",
+      "MCP",
+      "Codex",
+      "LangChain",
+      "LangGraph",
+      "LlamaIndex",
+      "Langfuse",
+      "RAG",
+      "n8n",
+      "Flowise",
+      "Amazon Bedrock",
+      "XGBoost",
+      "Prophet",
+      "MLflow",
+      "Feature stores",
+      "Mentoring",
+      "Hiring and technical assessments",
+      "OKRs and ADRs",
+      "Scrum and Kanban",
+      "Amazon MWAA",
+      "Amazon EKS",
+      "scikit-learn",
+      "PyTorch",
+      "TensorFlow"
+    ],
+    "_ownerConfirmedNote": "Not in the LinkedIn export: confirmed by the owner on 2026-10-14 as tools used in production on the data platform (see claim stack-confirmed). G3 allows these as skill tags; G0 does not look for them in the PDF. Extended on 2026-12-24 with the tools, practices and services from the keyword-gap questionnaire (claims agentic-data-lake to bi-and-api-tools)."
   },
   "claims": [
     {
@@ -830,7 +889,7 @@
       "id": "ltv-details",
       "source": "owner",
       "confirmedOn": "2026-10-14",
-      "note": "Confirmed by the owner in chat (not in the LinkedIn export): the LTV and payback models were used to decide acquisition spend, estimate return and payback time, segment customers and evaluate campaigns; built in SQL/dbt with statistical and ML modeling, refreshed automatically by pipelines, shown in dashboards. His part: the input data and architecture, the pipelines and platform, and validating with data science and the business. Result: marketing got a numeric basis to decide where to invest. He did NOT say he led the team that built them or that he built the ML himself: do not claim it.",
+      "note": "Confirmed by the owner in chat (not in the LinkedIn export): the LTV and payback models were used to decide acquisition spend, estimate return and payback time, segment customers and evaluate campaigns; built in SQL/dbt with statistical and ML modeling, refreshed automatically by pipelines, shown in dashboards. His part: the input data and architecture, the pipelines and platform, and validating with data science and the business. Result: marketing got a numeric basis to decide where to invest. He did NOT say he led the team that built them or that he built the ML himself: do not claim it. UPDATED 2026-12-24: the owner said he used XGBoost in the LTV and payback proposals and Prophet in FinOps forecasts, so \"(XGBoost)\" and \"Prophet\" may be written; \"led the team that built them\" is still not claimed.",
       "en": [
         "SQL and dbt",
         "validating"
@@ -1043,21 +1102,21 @@
       "id": "catalogs-confirmed",
       "source": "owner",
       "confirmedOn": "2026-10-15",
-      "note": "Confirmed by the owner in chat (not in the LinkedIn export, where Glue and Hive appear only as course content): he worked with the AWS Glue Data Catalog at Flutter Brazil (no role stated), with Hive Metastore, and with open-source data catalogs. For the open-source ones he picked the group 'DataHub, OpenMetadata or Amundsen' without naming one: say 'open-source catalogs' and NEVER name any of the three (forbidden pattern). He also said 'other solutions' without naming them: do not invent any. Where he used Hive Metastore and the open-source catalogs was not stated: do not tie them to an employer or a role.",
+      "note": "Confirmed by the owner in chat (not in the LinkedIn export, where Glue and Hive appear only as course content): he worked with the AWS Glue Data Catalog at Flutter Brazil (no role stated), with Hive Metastore, and with open-source data catalogs. For the open-source ones he picked the group 'DataHub, OpenMetadata or Amundsen' without naming one: say 'open-source catalogs' and NEVER name any of the three (forbidden pattern). He also said 'other solutions' without naming them: do not invent any. Where he used Hive Metastore and the open-source catalogs was not stated: do not tie them to an employer or a role. UPDATED 2026-12-24: the owner now names OpenMetadata (used in depth at Clicksign and Flutter Brazil; tested as the export target of dbt docs lineage, then settled on Unity Catalog). DataHub and Amundsen remain unnamed and forbidden.",
       "en": [
         "AWS Glue Data Catalog",
         "Hive Metastore",
-        "open-source catalogs"
+        "OpenMetadata"
       ],
       "pt": [
         "AWS Glue Data Catalog",
         "Hive Metastore",
-        "catálogos open source"
+        "OpenMetadata"
       ],
       "es": [
         "AWS Glue Data Catalog",
         "Hive Metastore",
-        "catálogos open source"
+        "OpenMetadata"
       ],
       "where": [
         "site"
@@ -1080,6 +1139,340 @@
       "where": [
         "site",
         "cv"
+      ]
+    },
+    {
+      "id": "agentic-data-lake",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24 (not in the LinkedIn export; one LinkedIn recommendation names \"Agentic Lake\"): he architected, developed and coordinated the Agentic Data Lake at Flutter Brazil. It centralises the data team's knowledge (infrastructure, pipeline observability, architecture and development standards, FinOps, governance, data catalog, glossary) so AI agents can run queries and produce low and medium complexity analyses without human intervention. Users are business stakeholders (democratised data consumption). It uses many Claude skills, MCP and Claude Code; he also explored Codex, the OpenAI API, Gemini and OpenCode with other models. Attached to the Staff role (he did not give the start date: if it began under Tech Lead, move it). No numbers, no user counts: do not invent any. The semantic layer here is the dictionary, catalog and glossary.",
+      "en": [
+        "Agentic Data Lake",
+        "Claude",
+        "MCP"
+      ],
+      "pt": [
+        "Agentic Data Lake",
+        "Claude",
+        "MCP"
+      ],
+      "es": [
+        "Agentic Data Lake",
+        "Claude",
+        "MCP"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "streaming-kafka-dlt",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: before becoming Staff he built a customer metrics project with latency under 5 minutes using Kafka and Delta Live Tables, and the whole architecture was based on Databricks Asset Bundles. The project name is NOT public (he agreed to describe it by its function). Attached to the Tech Lead role.",
+      "en": [
+        "Kafka",
+        "Delta Live Tables",
+        "Asset Bundles"
+      ],
+      "pt": [
+        "Kafka",
+        "Delta Live Tables",
+        "Asset Bundles"
+      ],
+      "es": [
+        "Kafka",
+        "Delta Live Tables",
+        "Asset Bundles"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "medallion",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: he implemented the medallion architecture (bronze, silver, gold) at Clicksign (Redshift and dbt) and again at Flutter Brazil from the start; gold is modeled as facts and dimensions (dimensional model). Also stated in LinkedIn recommendation 2 (bronze, silver, gold layers).",
+      "en": [
+        "medallion"
+      ],
+      "pt": [
+        "medalh[ãa]o"
+      ],
+      "es": [
+        "medallion"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "iceberg-athena-lake",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: the original Flutter Brazil data lake (before Databricks) was a medallion structure on S3 + Apache Iceberg + Athena. Attached to the Data Engineer role (2024-08 to 2025-07).",
+      "en": [
+        "Iceberg",
+        "Athena"
+      ],
+      "pt": [
+        "Iceberg",
+        "Athena"
+      ],
+      "es": [
+        "Iceberg",
+        "Athena"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "lineage-contracts-catalog",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: lineage, documentation and dictionaries came from dbt docs; they tested exporting that to OpenMetadata and settled on Unity Catalog; lineage was the base for impact analysis, audit and debugging at Clicksign and at Flutter. Data contracts on every table modeled with dbt (schema, owner, SLA, versioning). OpenMetadata was used in depth at both companies. The company of the data contracts was not stated: keep them as skills, not tied to a role.",
+      "en": [
+        "OpenMetadata",
+        "data contracts",
+        "lineage"
+      ],
+      "pt": [
+        "OpenMetadata",
+        "data contracts",
+        "linhagem"
+      ],
+      "es": [
+        "OpenMetadata",
+        "data contracts",
+        "linaje"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "quality-access-parity",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: dbt tests with Elementary in every dbt project; Great Expectations and DLT expectations for Python pipelines inside and outside Databricks; RBAC and ABAC with hashing through column masks; pipelines that test parity between source and target data. Companies not stated: keep as skills.",
+      "en": [
+        "Elementary",
+        "Great Expectations",
+        "ABAC"
+      ],
+      "pt": [
+        "Elementary",
+        "Great Expectations",
+        "ABAC"
+      ],
+      "es": [
+        "Elementary",
+        "Great Expectations",
+        "ABAC"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "databricks-features",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: Databricks Asset Bundles for everything on Databricks (Terraform for services outside it, GitHub Actions for CI/CD validation), Liquid Clustering as the standard, Databricks SQL, Databricks dashboards, Databricks Apps with Streamlit and system tables to investigate and optimize cost. NOT confirmed: Auto Loader, Genie, Model Serving, Lakehouse Monitoring.",
+      "en": [
+        "Liquid Clustering",
+        "Asset Bundles",
+        "system tables"
+      ],
+      "pt": [
+        "Liquid Clustering",
+        "Asset Bundles",
+        "system tables"
+      ],
+      "es": [
+        "Liquid Clustering",
+        "Asset Bundles",
+        "system tables"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "ingestion-sources",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: the ~50 sources are RDS transactional databases, DynamoDB, CSV files through Airbyte, webhooks and integrations such as AppsFlyer through Fivetran; Google Analytics 4 reached the lake through a BigQuery export (BigQuery is a real source, nothing more); change data capture in practice with AWS DMS. Debezium is theory only: never claim it. dbt: packages, macros and Jinja, snapshots/SCD2, incremental models, dbt Core.",
+      "en": [
+        "Airbyte",
+        "Fivetran",
+        "DMS"
+      ],
+      "pt": [
+        "Airbyte",
+        "Fivetran",
+        "DMS"
+      ],
+      "es": [
+        "Airbyte",
+        "Fivetran",
+        "DMS"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "llm-clicksign",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: one of his last projects at Clicksign (Data Team Lead, before Aug 2024) was an LLM application for the support team that analyzes sentiment and classifies and segments tickets, using LangChain, LangGraph, LlamaIndex, RAG and vector search, n8n and Flowise, AWS Bedrock (he does not remember which model), Langfuse for observability and guardrails including resistance to prompt injection. No results or volumes were given: do not invent any. This is where the CV capabilities RAG, vector databases and agentic backends happened.",
+      "en": [
+        "LangGraph",
+        "Langfuse",
+        "Bedrock"
+      ],
+      "pt": [
+        "LangGraph",
+        "Langfuse",
+        "Bedrock"
+      ],
+      "es": [
+        "LangGraph",
+        "Langfuse",
+        "Bedrock"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "ml-tools",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: XGBoost for the LTV and payback proposals (Martech), Prophet for FinOps forecasts, MLflow and feature stores (company not stated), clustering and A/B tests at Clicksign, plus Pandas, NumPy, scikit-learn, PyTorch, TensorFlow/Keras, H2O and statsmodels as general tools (only in the skills lines, never tied to a role). Updates ltv-details: he used XGBoost himself.",
+      "en": [
+        "XGBoost",
+        "Prophet",
+        "MLflow"
+      ],
+      "pt": [
+        "XGBoost",
+        "Prophet",
+        "MLflow"
+      ],
+      "es": [
+        "XGBoost",
+        "Prophet",
+        "MLflow"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "leadership-mentoring",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: he mentored about 30 people at Clicksign and about 30 at Flutter Brazil (direct and indirect), some of them into promotions, plus onboarding and career plans; he hired analysts, data scientists, engineers, analytics engineers, Data Product Managers and DataOps, and designed technical assessments at both companies; he defined many data platform OKRs and wrote many ADRs; Scrum and Kanban. Tool purchases: he evaluated and influenced them but NEVER signed a contract (never write budget ownership). He did NOT confirm pre-sales, consulting or client-facing work.",
+      "en": [
+        "mentor",
+        "assessments"
+      ],
+      "pt": [
+        "mentor",
+        "testes técnicos"
+      ],
+      "es": [
+        "mentor",
+        "pruebas técnicas"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "observability-stack",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: platform observability at Flutter Brazil = Grafana + Databricks dashboards on system tables + CloudWatch (CloudWatch only at Clicksign). On-call, SLAs, post-mortems and runbooks exist at Flutter Brazil; the ~3x drop in incidents was measured with incident.io. Whether he introduced on-call himself was not said: do not claim it.",
+      "en": [
+        "Grafana",
+        "incident\\.io"
+      ],
+      "pt": [
+        "Grafana",
+        "incident\\.io"
+      ],
+      "es": [
+        "Grafana",
+        "incident\\.io"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "aws-airflow-k8s",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: AWS services S3, IAM, KMS, Secrets Manager, VPC/PrivateLink, CloudWatch, Lambda, ECS/Fargate, EKS, Athena, EMR, Glue jobs, Redshift Spectrum, Step Functions, SNS/SQS, Kinesis and DMS; QuickSight, SageMaker, Bedrock and MWAA at Clicksign. Airflow ran on MWAA for a long time at Clicksign and then on Kubernetes; Flutter Brazil runs Airflow on Kubernetes for the pipelines outside Databricks. The company of each service was not stated except where listed.",
+      "en": [
+        "EMR",
+        "Kinesis",
+        "MWAA"
+      ],
+      "pt": [
+        "EMR",
+        "Kinesis",
+        "MWAA"
+      ],
+      "es": [
+        "EMR",
+        "Kinesis",
+        "MWAA"
+      ],
+      "where": [
+        "site",
+        "cv"
+      ]
+    },
+    {
+      "id": "bi-and-api-tools",
+      "source": "owner",
+      "confirmedOn": "2026-12-24",
+      "note": "Confirmed by the owner in chat on 2026-12-24: Clicksign = Looker, Metabase, Streamlit, QuickSight; Flutter Brazil = Tableau, Looker, Lightdash, Databricks dashboards, Metabase, Streamlit; he modeled product analytics data. APIs: FastAPI and Flask with API keys and webhooks; Lovable prototypes for dashboards at Flutter Brazil.",
+      "en": [
+        "Looker",
+        "Tableau",
+        "QuickSight"
+      ],
+      "pt": [
+        "Looker",
+        "Tableau",
+        "QuickSight"
+      ],
+      "es": [
+        "Looker",
+        "Tableau",
+        "QuickSight"
+      ],
+      "where": [
+        "site"
       ]
     }
   ],
@@ -1216,9 +1609,9 @@
         "why": "the owner confirmed only that the data protection processes follow GDPR (besides LGPD): no SOC 2, no ISO 27001, and no 'GDPR compliant/certified' (that would be a certification claim)"
       },
       {
-        "re": "\\b(?:DataHub|OpenMetadata|Amundsen)\\b",
+        "re": "\\b(?:DataHub|Amundsen)\\b",
         "scope": "all",
-        "why": "the owner confirmed open-source data catalogs as a group without naming one: write 'open-source catalogs', never a product name"
+        "why": "the owner named OpenMetadata (2026-12-24) but never DataHub or Amundsen: do not name them"
       }
     ]
   }

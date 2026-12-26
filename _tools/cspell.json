@@ -98,7 +98,23 @@
     "Contáctame",
     "regulatorio",
     "econométrico",
-    "reembolsos"
+    "reembolsos",
+    "Airbyte",
+    "Fivetran",
+    "Flowise",
+    "MWAA",
+    "ABAC",
+    "mortems",
+    "Mentoria",
+    "Mentorei",
+    "mentorei",
+    "Mentoría",
+    "Mentoré",
+    "mentoré",
+    "agênticas",
+    "agénticas",
+    "mentoria",
+    "mentoría"
   ],
   "ignoreRegExpList": [
     "/\\bhttps?:\\/\\/\\S+/g"

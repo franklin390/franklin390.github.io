@@ -217,10 +217,10 @@
 					<img src="../images/profile-pic.jpg" alt="Foto de Franklin Ferreira" data-i18n-attr="alt:about.photo.alt" width="90" height="90">
 
 					<p class="lead" data-i18n="about.p1">En la práctica, soy arquitecto. Antes de que alguien escriba una línea de código, pienso y decido cómo deben estructurarse los datos, en un warehouse o en un lakehouse, en batch o en streaming. Hoy lidero técnicamente un equipo de 15+ personas (ingenieros de datos, analistas y científicos de datos) repartido entre Brasil y Rumania.</p>
-					<p class="lead" data-i18n="about.p2">Llegué a Flutter Brazil para construir la base. Creé desde cero el modelo dimensional y el data lake, con Python, dbt y mucho SQL. Después lideré la migración de toda la infraestructura de datos a Databricks: alrededor de 50 fuentes, desde Google Analytics 4 hasta sistemas internos y herramientas de terceros, con pipelines que pasaron de horas a minutos.</p>
+					<p class="lead" data-i18n="about.p2">Llegué a Flutter Brazil para construir la base. Creé desde cero el modelo dimensional y el data lake, con arquitectura medallion, Python, dbt y mucho SQL. Después lideré la migración de toda la infraestructura de datos a Databricks: alrededor de 50 fuentes, desde Google Analytics 4 hasta sistemas internos y herramientas de terceros, con pipelines que pasaron de horas a minutos.</p>
 					<div class="fold-mobile is-folded" id="about-more">
 					<p class="lead" data-i18n="about.p3">Como Tech Lead, el trabajo se amplió. Definí las arquitecturas y las formas de trabajo de casi todo el equipo de datos, reestructuré Unity Catalog por dominio y lideré el trabajo de FinOps que redujo en más de 50% el costo de la plataforma. Como Staff, ese alcance sigue creciendo.</p>
-					<p class="lead" data-i18n="about.p4">Vengo del lado más clásico del machine learning, desde la universidad. Una vez hice backpropagation a mano, en papel, antes de que cualquier framework lo hiciera por mí. Seguí de cerca el giro hacia la IA generativa desde el momento en que apareció, y hoy me muevo con naturalidad entre los dos mundos. Ayudé a construir los modelos de LTV y de payback de la empresa y uso IA generativa para acelerar la construcción de las herramientas del día a día del equipo.</p>
+					<p class="lead" data-i18n="about.p4">Vengo del lado más clásico del machine learning, desde la universidad. Una vez hice backpropagation a mano, en papel, antes de que cualquier framework lo hiciera por mí. Seguí de cerca el giro hacia la IA generativa desde el momento en que apareció, y hoy me muevo con naturalidad entre los dos mundos. Ayudé a construir los modelos de LTV y de payback de la empresa y uso IA generativa para acelerar la construcción de las herramientas del día a día del equipo. Mi proyecto más reciente es el Agentic Data Lake: también guarda el conocimiento del propio equipo, para que agentes de IA respondan por sí solos a preguntas de complejidad baja y media.</p>
 					<p class="lead" data-i18n="about.p5">Antes de Flutter Brazil, fui Data Architect en Clicksign. Construí la estructura de datos desde cero, con Redshift, dbt y Airflow, y ayudé a que el grupo creciera de 4 a unas 20 personas. También pasé algunos años como profesor de Big Data e Ingeniería de Datos, con cientos de estudiantes. Quizás por eso me gusta explicar las cosas de una forma que tenga sentido para quienes no viven de SQL todo el día.</p>
 					</div>
 					<p class="more-wrap"><button type="button" class="more-toggle" data-fold-toggle="about-more" data-fold-item="about_more" aria-expanded="false" aria-controls="about-more"><span class="when-closed" data-i18n="more.read">Leer más</span><span class="when-open" data-i18n="more.less">Leer menos</span></button></p>
@@ -260,7 +260,7 @@
 				<ul class="lang-list">
 					<li><strong data-i18n="about.lang.pt">Portugués</strong><span data-i18n="about.lang.pt.level">Nativo o bilingüe</span></li>
 					<li><strong data-i18n="about.lang.en">Inglés</strong><span data-i18n="about.lang.en.level">Competencia profesional completa</span></li>
-					<li><strong data-i18n="about.lang.es">Español</strong><span data-i18n="about.lang.es.level">Competencia profesional</span></li>
+					<li><strong data-i18n="about.lang.es">Español</strong><span data-i18n="about.lang.es.level">Competencia intermedia</span></li>
 				</ul>
 
 			</div>
@@ -276,6 +276,9 @@
 						<ul class="tags">
 							<li data-i18n="tag.dimensional">Modelado dimensional</li>
 							<li data-i18n="tag.datamodeling">Modelado de datos</li>
+							<li data-i18n="tag.medallion">Arquitectura medallion</li>
+							<li data-i18n="tag.lineage">Linaje de datos</li>
+							<li translate="no">Data contracts</li>
 							<li translate="no">Data warehouse</li>
 							<li translate="no">Data lake</li>
 							<li translate="no">Lakehouse</li>
@@ -286,13 +289,17 @@
 						<ul class="tags">
 							<li translate="no">Databricks</li>
 							<li translate="no">Unity Catalog</li>
+							<li translate="no">Delta Live Tables</li>
+							<li translate="no">Databricks Workflows</li>
+							<li translate="no">Delta Lake</li>
+							<li translate="no">Apache Iceberg</li>
+							<li translate="no">Apache Spark</li>
+							<li translate="no">Kafka</li>
+							<li translate="no">Streaming</li>
+							<li translate="no">Amazon Redshift</li>
 							<li translate="no">AWS Glue Data Catalog</li>
 							<li translate="no">Hive Metastore</li>
-							<li translate="no">Delta Lake</li>
-							<li translate="no">Apache Spark</li>
-							<li translate="no">Databricks Workflows</li>
-							<li translate="no">Amazon Redshift</li>
-							<li translate="no">Streaming</li>
+							<li translate="no">OpenMetadata</li>
 						</ul>
 					</div>
 					<div class="skill-group">
@@ -301,8 +308,13 @@
 							<li translate="no">dbt</li>
 							<li translate="no">Apache Airflow</li>
 							<li data-i18n="tag.pipelines">Pipelines de datos</li>
+							<li translate="no">Airbyte</li>
+							<li translate="no">Fivetran</li>
 							<li translate="no">REST APIs</li>
+							<li translate="no">FastAPI</li>
 							<li translate="no">AWS</li>
+							<li translate="no">Amazon EMR</li>
+							<li translate="no">Amazon Kinesis</li>
 							<li translate="no">Terraform</li>
 							<li translate="no">Docker</li>
 							<li translate="no">Kubernetes</li>
@@ -321,6 +333,9 @@
 						<ul class="tags">
 							<li translate="no">Streamlit</li>
 							<li translate="no">Metabase</li>
+							<li translate="no">Looker</li>
+							<li translate="no">Tableau</li>
+							<li translate="no">Amazon QuickSight</li>
 							<li translate="no">Google Analytics 4</li>
 							<li translate="no">Lovable</li>
 						</ul>
@@ -331,9 +346,12 @@
 							<li translate="no">FinOps</li>
 							<li data-i18n="tag.quality">Calidad de datos</li>
 							<li data-i18n="tag.governance">Gobernanza de datos</li>
+							<li data-i18n="tag.access">Control de acceso RBAC y ABAC</li>
 							<li data-i18n="tag.cicd">CI/CD con trunk-based development</li>
 							<li translate="no">GitHub Actions</li>
 							<li data-i18n="tag.observability">Observabilidad</li>
+							<li translate="no">Grafana</li>
+							<li data-i18n="tag.oncall">On-call y post-mortems</li>
 							<li data-i18n="tag.lgpd">Cumplimiento de la LGPD</li>
 						</ul>
 					</div>
@@ -342,11 +360,17 @@
 						<ul class="tags">
 							<li translate="no">Machine learning</li>
 							<li class="tag-key" data-i18n="tag.genai">IA generativa</li>
+							<li translate="no">Claude Code</li>
+							<li translate="no">MCP</li>
 							<li translate="no">Cursor</li>
 							<li translate="no">OpenAI</li>
 							<li translate="no">Anthropic</li>
 							<li translate="no">DeepSeek</li>
 							<li translate="no">GLM</li>
+							<li translate="no">RAG</li>
+							<li translate="no">LangGraph</li>
+							<li translate="no">XGBoost</li>
+							<li translate="no">MLflow</li>
 						</ul>
 					</div>
 					<div class="skill-group">
@@ -355,6 +379,10 @@
 							<li data-i18n="tag.lead.team">Liderazgo técnico de equipos</li>
 							<li data-i18n="tag.lead.arch">Arquitectura y formas de trabajo</li>
 							<li data-i18n="tag.lead.priorities">Definición de prioridades</li>
+							<li data-i18n="tag.mentoring">Mentoría</li>
+							<li data-i18n="tag.hiring">Contratación y pruebas técnicas</li>
+							<li data-i18n="tag.okradr">OKRs y ADRs</li>
+							<li data-i18n="tag.agile">Scrum y Kanban</li>
 						</ul>
 					</div>
 				</div> <!-- /skill-groups -->
@@ -481,7 +509,7 @@
 						<a class="glance-link" href="#role-fb-staff">
 							<span class="glance-dates" data-date="2026-07" data-date-end="present">jul 2026 – Actualidad</span>
 							<span class="glance-role"><span class="glance-title" translate="no">Staff Data Engineer</span> <span class="glance-org" translate="no">Flutter Brazil</span></span>
-							<span class="glance-result" data-i18n="glance.fb.staff">Arquitectura y dirección técnica de la plataforma de datos de la empresa, con un equipo de 15+ personas.</span>
+							<span class="glance-result" data-i18n="glance.fb.staff">Arquitectura y dirección técnica de la plataforma de datos de la empresa, con un equipo de 15+ personas, y el Agentic Data Lake.</span>
 							<i class="fa-solid fa-arrow-right glance-arrow" aria-hidden="true"></i>
 						</a>
 					</li>
@@ -559,8 +587,9 @@
 							<li data-i18n="exp.fb.staff.b1">Empecé como Staff Data Engineer, ampliando el alcance de arquitectura y liderazgo técnico que venía construyendo como Tech Lead.</li>
 							<li data-i18n="exp.fb.staff.b2">Defino la arquitectura y las formas de trabajo de un equipo de 15+ personas (10 como Tech Lead), con un alcance más amplio en toda la plataforma.</li>
 							<li data-i18n="exp.fb.staff.b3">Sigo hands-on en el día a día (arquitectura, modelado y decisiones de plataforma). Cuando el equipo lo necesita, defino prioridades y destrabo decisiones de negocio.</li>
+							<li data-i18n="exp.fb.staff.b4">Diseñé, construí y coordiné el Agentic Data Lake, que reúne el conocimiento del equipo de datos (estándares, catálogo, glosario, gobernanza, FinOps, observabilidad de pipelines) en un solo lugar. Agentes de IA con skills de Claude y MCP lo usan para ejecutar consultas y generar análisis de baja y media complejidad sin un analista.</li>
 						</ul>
-						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Databricks, Unity Catalog, Delta Lake, Apache Spark, PySpark, Databricks Workflows, dbt, SQL, Python, AWS, Terraform, Docker, Kubernetes, GitHub Actions</span></p>
+						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Databricks, Unity Catalog, Delta Lake, Apache Spark, PySpark, Databricks Workflows, dbt, SQL, Python, Terraform, Docker, Kubernetes, GitHub Actions, Claude Code, MCP</span></p>
 						</div>
 					</div> <!-- /timeline-block -->
 
@@ -577,18 +606,20 @@
 						<p class="role-label" data-i18n="exp.label.achievements">Logros</p>
 						<ul>
 							<li data-i18n="exp.fb.tl.a1">Reduje en más de 50% el costo de la plataforma de datos con una iniciativa de FinOps. La factura anual era de seis cifras, en dólares.</li>
-							<li data-i18n="exp.fb.tl.a2">Reduje los incidentes y el retrabajo ~3x al implementar CI/CD con trunk-based development.</li>
-							<li data-i18n="exp.fb.tl.a3">Le di a la empresa visibilidad inmediata de los problemas, con observabilidad de toda la plataforma y monitoreo de métricas de negocio casi en tiempo real (latencia de pocos minutos).</li>
+							<li data-i18n="exp.fb.tl.a2">Reduje los incidentes y el retrabajo ~3x, medido con incident.io, al implementar CI/CD con trunk-based development.</li>
+							<li data-i18n="exp.fb.tl.a3">Le di a la empresa visibilidad inmediata de los problemas, con observabilidad de toda la plataforma y monitoreo de métricas de negocio casi en tiempo real (latencia por debajo de 5 minutos).</li>
 							<li data-i18n="exp.fb.tl.a4">Reestructuré Unity Catalog por dominio (10+).</li>
 						</ul>
 						<p class="role-label" data-i18n="exp.label.activities">Actividades</p>
 						<ul>
 							<li data-i18n="exp.fb.tl.t1">Definí las arquitecturas y las formas de trabajo de casi todo el equipo de datos. Eso fue desde la reestructuración de Unity Catalog por dominio hasta la evolución continua del modelado analítico de la empresa con dbt, incluida la implementación de CI/CD con trunk-based development.</li>
 							<li data-i18n="exp.fb.tl.t2">Diseñé la iniciativa de FinOps de la plataforma de datos (clústeres, jobs, almacenamiento, políticas de gobernanza), incluidos modelos de previsión de costos para que el gasto bajara de forma predecible.</li>
-							<li data-i18n="exp.fb.tl.t3">Entregué dashboards de apoyo a la decisión, observabilidad de toda la plataforma y monitoreo de métricas de negocio casi en tiempo real. Lo que el equipo de datos construyó pasó por mi escritorio.</li>
-							<li data-i18n="exp.fb.tl.t4">Ayudé a crear los modelos de LTV y payback de la empresa.</li>
+							<li data-i18n="exp.fb.tl.t3">Entregué dashboards de apoyo a la decisión, observabilidad de toda la plataforma (Grafana, dashboards sobre system tables y CloudWatch) y monitoreo de métricas de negocio casi en tiempo real. Lo que el equipo de datos construyó pasó por mi escritorio.</li>
+							<li data-i18n="exp.fb.tl.t4">Ayudé a crear los modelos de LTV y payback de la empresa (XGBoost) y usé Prophet en las previsiones de costos de FinOps.</li>
+							<li data-i18n="exp.fb.tl.t5">Construí el pipeline de métricas de clientes casi en tiempo real con Kafka y Delta Live Tables, desplegado con Databricks Asset Bundles. Hice del Liquid Clustering el estándar de organización de las tablas y alimenté los dashboards de costos con las system tables.</li>
+							<li data-i18n="exp.fb.tl.t6">Mentoré a unas 30 personas, de forma directa e indirecta, en ascensos, onboarding y planes de carrera. Contraté analistas, científicos de datos, ingenieros, DataOps y Data Product Managers, y diseñé las pruebas técnicas.</li>
 						</ul>
-						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Databricks, Unity Catalog, Delta Lake, Apache Spark, PySpark, Databricks Workflows, dbt, SQL, Python, AWS, Terraform, GitHub Actions, Streamlit, Metabase</span></p>
+						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Databricks, Unity Catalog, Delta Live Tables, Databricks Asset Bundles, Kafka, Delta Lake, Apache Spark, PySpark, Databricks Workflows, dbt, SQL, Python, Terraform, GitHub Actions, Grafana, Streamlit, Metabase</span></p>
 						</div>
 					</div> <!-- /timeline-block -->
 
@@ -603,16 +634,16 @@
 						<h4 translate="no">Data Engineer</h4>
 						<p class="role-label" data-i18n="exp.label.achievements">Logros</p>
 						<ul>
-							<li data-i18n="exp.fb.de.a1">Construí el modelo dimensional y el data lake de la empresa desde cero. Hasta hoy todas las áreas usan esa arquitectura.</li>
+							<li data-i18n="exp.fb.de.a1">Construí el modelo dimensional y el data lake de la empresa desde cero, con arquitectura medallion. Hasta hoy todas las áreas usan esa arquitectura.</li>
 							<li data-i18n="exp.fb.de.a2">Lideré la migración de toda la infraestructura de datos de la empresa a Databricks: ~50 fuentes (incluido Google Analytics 4) en una sola plataforma, con pipelines que pasaron de horas a minutos.</li>
 						</ul>
 						<p class="role-label" data-i18n="exp.label.activities">Actividades</p>
 						<ul>
-							<li data-i18n="exp.fb.de.t1">Modelado dimensional y data lake con Python, dbt y SQL.</li>
-							<li data-i18n="exp.fb.de.t2">Integré sistemas internos, herramientas de terceros y Google Analytics 4 en una sola plataforma de decenas de TB.</li>
+							<li data-i18n="exp.fb.de.t1">Data lake con arquitectura medallion (bronze, silver y gold, con hechos y dimensiones en gold) y modelado dimensional con Python, dbt y SQL, primero en S3, Apache Iceberg y Athena y luego en Databricks.</li>
+							<li data-i18n="exp.fb.de.t2">Integré sistemas internos y herramientas de terceros en una sola plataforma de decenas de TB: bases RDS y DynamoDB, archivos con Airbyte, webhooks, conectores de Fivetran (AppsFlyer) y Google Analytics 4 vía BigQuery, con CDC en AWS DMS.</li>
 							<li data-i18n="exp.fb.de.t3">También contribuí al proceso regulatorio que permitió a la empresa operar legalmente en Brasil.</li>
 						</ul>
-						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Python, dbt, SQL, Databricks, Google Analytics 4</span></p>
+						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Python, dbt, SQL, Databricks, Apache Iceberg, Amazon Athena, Airbyte, Fivetran, AWS DMS, Google Analytics 4</span></p>
 						</div>
 					</div> <!-- /timeline-block -->
 
@@ -636,8 +667,10 @@
 							<li data-i18n="exp.ck.lead.t1">Uno de los primeros ingenieros del equipo de datos de Clicksign, ayudando a construir el área desde cero.</li>
 							<li data-i18n="exp.ck.lead.t2">Lideré los equipos de ingeniería de datos, análisis de datos y aseguramiento de la calidad de datos.</li>
 							<li data-i18n="exp.ck.lead.t3">Construí los procesos y amplié el equipo que sostuvo el crecimiento del área.</li>
+							<li data-i18n="exp.ck.lead.t4">Contraté y mentoré al equipo (unas 30 personas, algunas hasta la promoción) y diseñé las pruebas técnicas.</li>
+							<li data-i18n="exp.ck.lead.t5">Construí una aplicación con LLM para el equipo de soporte que analiza el sentimiento y clasifica y segmenta tickets, con LangChain, LangGraph, LlamaIndex, RAG, n8n y Flowise en AWS Bedrock, más observabilidad en Langfuse y guardrails contra prompt injection.</li>
 						</ul>
-						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Amazon Redshift, dbt, Apache Airflow, dimensional modeling</span></p>
+						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Amazon Redshift, dbt, Apache Airflow, dimensional modeling, AWS Bedrock, LangChain, LangGraph, Langfuse</span></p>
 						</div>
 					</div> <!-- /timeline-block -->
 
@@ -657,8 +690,9 @@
 							<li data-i18n="exp.ck.arch.a2">Lideré la implementación de dbt en Redshift. Trajo control de calidad, gobernanza, modelado más fácil, observabilidad y una orquestación más simple.</li>
 							<li data-i18n="exp.ck.arch.a3">Construí 10+ APIs para enviar datos a partners y terceros.</li>
 							<li data-i18n="exp.ck.arch.a4">Diseñé los procesos de protección de datos (en cumplimiento de la LGPD, la ley brasileña de protección de datos, y alineados con el GDPR) y de continuidad de la entrega de datos.</li>
+							<li data-i18n="exp.ck.arch.a5">Implementé la arquitectura medallion (bronze, silver, gold) en Redshift y dbt, con linaje de dbt docs y OpenMetadata. Ejecuté Airflow en Amazon MWAA y luego lo migré a Kubernetes.</li>
 						</ul>
-						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Apache Airflow, dbt, Amazon Redshift, dimensional modeling, data governance</span></p>
+						<p class="role-tech"><strong data-i18n="exp.label.tech">Tecnologías:</strong> <span translate="no">Apache Airflow, dbt, Amazon Redshift, dimensional modeling, data governance, OpenMetadata, Amazon MWAA, Kubernetes</span></p>
 						</div>
 					</div> <!-- /timeline-block -->
 
@@ -1002,11 +1036,11 @@
 					<article class="case-card" id="case-genai" data-cat="analytics" data-num="09">
 						<div class="case-head"><span class="case-ico"><i class="icon-wand" aria-hidden="true"></i></span></div>
 						<p class="case-meta" translate="no">Flutter Brazil</p>
-						<h3 data-i18n="case.genai.title">IA generativa para herramientas del día a día</h3>
+						<h3 data-i18n="case.genai.title">Agentic Data Lake y IA generativa</h3>
 						<p class="case-block"><span class="case-label" data-i18n="case.label.where">Dónde la uso</span><span data-i18n="case.genai.context">Código en SQL, dbt y Python, documentación y pruebas de calidad de datos, asistentes y consultas en lenguaje natural, y análisis de datos.</span></p>
-						<p class="case-block"><span class="case-label" data-i18n="case.label.what">Qué hice</span><span data-i18n="case.genai.what">Uso IA generativa para acelerar la construcción de las herramientas del día a día, de prototipos en Lovable a dashboards en Streamlit y Metabase. Llevé la práctica al equipo, definí las directrices de uso y construí soluciones de IA para la empresa.</span></p>
-						<p class="case-block case-result"><span class="case-label" data-i18n="case.label.result">Qué cambió</span><span data-i18n="case.genai.result">Los prototipos salen más rápido, el equipo dedica menos tiempo al trabajo repetitivo y más gente construye herramientas.</span></p>
-						<ul class="case-stack" translate="no"><li>Cursor</li><li>OpenAI</li><li>Anthropic</li><li>DeepSeek</li><li>GLM</li><li>Lovable</li><li>Streamlit</li><li>Metabase</li></ul>
+						<p class="case-block"><span class="case-label" data-i18n="case.label.what">Qué hice</span><span data-i18n="case.genai.what">Diseñé, construí y coordiné el Agentic Data Lake, que también guarda el conocimiento del propio equipo de datos (estándares, catálogo, glosario, gobernanza, FinOps) para que lo usen agentes de IA. También uso IA generativa para acelerar las herramientas del día a día, de prototipos en Lovable a dashboards en Streamlit y Metabase, y definí las directrices de uso.</span></p>
+						<p class="case-block case-result"><span class="case-label" data-i18n="case.label.result">Qué cambió</span><span data-i18n="case.genai.result">Los agentes resuelven análisis de complejidad baja y media para los stakeholders, los prototipos salen más rápido y el equipo dedica menos tiempo al trabajo repetitivo.</span></p>
+						<ul class="case-stack" translate="no"><li>Cursor</li><li>OpenAI</li><li>Anthropic</li><li>Claude Code</li><li>MCP</li><li>DeepSeek</li><li>GLM</li><li>Lovable</li><li>Streamlit</li><li>Metabase</li></ul>
 					</article>
 					<div class="case-group"><p class="case-group-label" data-i18n="case.group.label">Decisiones y trade-offs</p><p class="case-group-text" data-i18n="case.group.text">El razonamiento detrás de tres decisiones de plataforma: qué pesó, los trade-offs que administré y qué cambiaría.</p></div>
 					<article class="case-card case-wide" id="case-why-databricks" data-cat="platform" data-num="10">
@@ -1520,7 +1554,7 @@
 					<span class="icon"><i class="icon-padlock" aria-hidden="true"></i></span>
 					<div class="service-content">
 						<h3 data-i18n="service.gov.title">Gobernanza, calidad y LGPD</h3>
-						<p class="desc" data-i18n="service.gov.desc">Gobernanza y catálogos de datos (AWS Glue Data Catalog, Unity Catalog, Hive Metastore y catálogos open source), calidad de datos y procesos de protección de datos que cumplen con la LGPD y siguen el GDPR.</p>
+						<p class="desc" data-i18n="service.gov.desc">Gobernanza y catálogos de datos (Unity Catalog, OpenMetadata, AWS Glue Data Catalog y Hive Metastore), además de linaje de datos y data contracts. Calidad de datos con dbt tests, Elementary y Great Expectations, control de acceso con RBAC y ABAC y procesos de protección de datos que cumplen con la LGPD y siguen el GDPR.</p>
 					</div>
 				</div>
 
@@ -1552,7 +1586,7 @@
 					<span class="icon"><i class="icon-wand" aria-hidden="true"></i></span>
 					<div class="service-content">
 						<h3 data-i18n="service.genai.title">IA generativa para equipos de datos</h3>
-						<p class="desc" data-i18n="service.genai.desc">Llevar la IA generativa al día a día de un equipo técnico, para que construir herramientas y prototipos sea más rápido.</p>
+						<p class="desc" data-i18n="service.genai.desc">Llevar la IA generativa al día a día de un equipo técnico: plataformas de datos agénticas, MCP y skills de Claude, aplicaciones con RAG y guardrails, y herramientas y prototipos más rápidos.</p>
 					</div>
 				</div>
 

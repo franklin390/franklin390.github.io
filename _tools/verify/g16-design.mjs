@@ -8,13 +8,15 @@ import { LANGS, ROOT } from './lib/common.mjs';
 
 export const id = 'G16';
 
-// total page height (px) per width and language; measured after phase 3 (the phone folds) and the positioning copy (longer About and Expertise text), + ~1.7% slack
+// total page height (px) per width and language; measured after phase 3 (the phone folds) and the positioning copy (longer About and Expertise text), + ~1.7% slack.
+// Raised once, on 2026-12-24, for the keywords the owner confirmed (6 new experience bullets, ~30 new skill chips, the Agentic Data Lake copy): 14400/14900/14850 and 14900/15200/15200 before. Measured again + ~1.7% slack.
 const HEIGHT_BUDGET = {
-  375: { en: 14400, pt: 14900, es: 14850 },
-  1280: { en: 14900, pt: 15200, es: 15200 },
+  375: { en: 14800, pt: 15350, es: 15300 },
+  1280: { en: 15800, pt: 16200, es: 16200 },
 };
 // share of visible characters set below 14px (uppercase labels and chips are kept between 11 and 13.5px on purpose)
-const SMALL_SHARE_MAX = { 375: 0.20, 1280: 0.19 };
+// (0.20 / 0.19 before the 2026-12-24 skill chips; the new chips are tool names, which stay at chip size on purpose)
+const SMALL_SHARE_MAX = { 375: 0.21, 1280: 0.205 };
 const MIN_TEXT_PX = 11;
 // running text that must never drop below its floor, on any width
 const READING_FLOORS = [
