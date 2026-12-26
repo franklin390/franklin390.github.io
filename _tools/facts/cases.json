@@ -154,6 +154,8 @@
         "Cursor",
         "OpenAI",
         "Anthropic",
+        "Claude Code",
+        "MCP",
         "DeepSeek",
         "GLM",
         "Lovable",

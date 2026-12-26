@@ -687,6 +687,120 @@
       "es": [
         "\\bAPIs?\\b"
       ]
+    },
+    {
+      "id": "medallion",
+      "level": "must",
+      "where": [
+        "site",
+        "cv"
+      ],
+      "en": [
+        "medallion"
+      ],
+      "pt": [
+        "medalh[ãa]o"
+      ],
+      "maxSite": 10,
+      "maxCv": 6,
+      "es": [
+        "medallion"
+      ]
+    },
+    {
+      "id": "kafka",
+      "level": "must",
+      "where": [
+        "site",
+        "cv"
+      ],
+      "en": [
+        "Kafka"
+      ],
+      "pt": [
+        "Kafka"
+      ],
+      "maxSite": 8,
+      "maxCv": 5,
+      "es": [
+        "Kafka"
+      ]
+    },
+    {
+      "id": "agentic-data-lake",
+      "level": "must",
+      "where": [
+        "site",
+        "cv"
+      ],
+      "en": [
+        "Agentic Data Lake"
+      ],
+      "pt": [
+        "Agentic Data Lake"
+      ],
+      "maxSite": 8,
+      "maxCv": 3,
+      "es": [
+        "Agentic Data Lake"
+      ]
+    },
+    {
+      "id": "data-lineage",
+      "level": "nice",
+      "where": [
+        "site",
+        "cv"
+      ],
+      "en": [
+        "lineage"
+      ],
+      "pt": [
+        "linhagem"
+      ],
+      "maxSite": 10,
+      "maxCv": 5,
+      "es": [
+        "linaje"
+      ]
+    },
+    {
+      "id": "data-contracts",
+      "level": "nice",
+      "where": [
+        "site",
+        "cv"
+      ],
+      "en": [
+        "data contracts"
+      ],
+      "pt": [
+        "data contracts"
+      ],
+      "maxSite": 6,
+      "maxCv": 3,
+      "es": [
+        "data contracts"
+      ]
+    },
+    {
+      "id": "openmetadata",
+      "level": "nice",
+      "where": [
+        "site",
+        "cv"
+      ],
+      "en": [
+        "OpenMetadata"
+      ],
+      "pt": [
+        "OpenMetadata"
+      ],
+      "maxSite": 6,
+      "maxCv": 4,
+      "es": [
+        "OpenMetadata"
+      ]
     }
   ],
   "provenance": {
@@ -1008,7 +1122,117 @@
       "vector databases",
       "agentic",
       "event-driven",
-      "ai-assisted"
+      "ai-assisted",
+      "kafka",
+      "delta live tables",
+      "dlt",
+      "live",
+      "tables",
+      "asset bundles",
+      "databricks asset bundles",
+      "asset",
+      "bundles",
+      "liquid clustering",
+      "liquid",
+      "clustering",
+      "apache iceberg",
+      "iceberg",
+      "athena",
+      "amazon athena",
+      "openmetadata",
+      "airbyte",
+      "fivetran",
+      "appsflyer",
+      "aws dms",
+      "dms",
+      "rds",
+      "dynamodb",
+      "medallion",
+      "claude",
+      "claude code",
+      "claude skills",
+      "mcp",
+      "codex",
+      "opencode",
+      "gemini",
+      "langchain",
+      "langgraph",
+      "llamaindex",
+      "langfuse",
+      "n8n",
+      "flowise",
+      "bedrock",
+      "amazon bedrock",
+      "llm",
+      "xgboost",
+      "prophet",
+      "statsmodels",
+      "scikit-learn",
+      "mlflow",
+      "pandas",
+      "numpy",
+      "feature stores",
+      "fastapi",
+      "flask",
+      "looker",
+      "tableau",
+      "lightdash",
+      "quicksight",
+      "amazon quicksight",
+      "grafana",
+      "incident.io",
+      "elementary",
+      "great expectations",
+      "expectations",
+      "rbac",
+      "abac",
+      "s3",
+      "amazon s3",
+      "emr",
+      "amazon emr",
+      "lambda",
+      "aws lambda",
+      "ecs",
+      "eks",
+      "amazon ecs",
+      "kinesis",
+      "amazon kinesis",
+      "sqs",
+      "sns",
+      "glue",
+      "kms",
+      "iam",
+      "mwaa",
+      "amazon mwaa",
+      "scrum",
+      "kanban",
+      "okrs",
+      "okr",
+      "adrs",
+      "adr",
+      "mentoring",
+      "jinja",
+      "snapshots",
+      "system tables",
+      "cloudwatch",
+      "amazon cloudwatch",
+      "dbt docs",
+      "guardrails",
+      "prompt injection",
+      "product",
+      "managers",
+      "dataops",
+      "databricks sql",
+      "databricks apps",
+      "databricks dashboards",
+      "data contracts",
+      "contracts",
+      "great",
+      "cdc",
+      "pytorch",
+      "tensorflow",
+      "scikit",
+      "learn"
     ]
   }
 }

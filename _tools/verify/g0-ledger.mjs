@@ -25,7 +25,7 @@ export async function run() {
   }
   for (const e of facts.education) checkEvidence(`education:${e.id}`, e.evidence);
   for (const e of facts.research) checkEvidence(`research:${e.id}`, e.evidence);
-  for (const l of facts.languages) checkEvidence(`language:${l.id}`, l.evidence);
+  for (const l of facts.languages) { if (l.source === 'owner') { g.check(!!l.confirmedOn && !!l.note && !l.evidence, `language:${l.id} is owner-confirmed with a date and a note (no LinkedIn evidence expected)`); g.warn(`language:${l.id} level confirmed by the owner on ${l.confirmedOn}, not in the LinkedIn export`, l.note); } else checkEvidence(`language:${l.id}`, l.evidence); }
   for (const c of facts.claims) {
     if (c.source === 'owner') {
       // not in the LinkedIn export: confirmed by the owner. It must say when and what exactly was confirmed, and stays visible as a warning.

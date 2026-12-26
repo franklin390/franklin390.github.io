@@ -4,7 +4,7 @@
 @font-face { font-family: "Poppins"; font-weight: 600; src: url("{{FONTS}}/poppins-semibold-webfont.ttf"); }
 @font-face { font-family: "Poppins"; font-weight: 700; src: url("{{FONTS}}/poppins-bold-webfont.ttf"); }
 
-@page { size: A4; margin: 12mm 14mm 11mm 14mm; }
+@page { size: A4; margin: 11mm 13mm 10mm 13mm; }
 * { box-sizing: border-box; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 /* ATS: Poppins ships fi/fl ligatures; Chrome then writes the single characters U+FB01/U+FB02 into the PDF text layer, and parsers that do not expand
@@ -13,8 +13,8 @@ html { font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0, 
 body {
 	margin: 0;
 	font-family: "Poppins", Arial, sans-serif;
-	font-size: 9pt;
-	line-height: 1.35;
+	font-size: 8.8pt;
+	line-height: 1.32;
 	color: #1F1F1F;
 }
 a { color: inherit; text-decoration: none; }
@@ -29,7 +29,7 @@ h1 { font-size: 21pt; line-height: 1.1; margin: 0 0 1mm; font-weight: 700; lette
 .contact { font-size: 8.3pt; color: #333; margin: 0; }
 .contact span + span::before { content: "  |  "; color: #999; white-space: pre; }
 
-section { margin: 0 0 2.5mm; }
+section { margin: 0 0 2.2mm; }
 h2 {
 	display: flex; align-items: center; gap: 2.2mm;
 	font-size: 9.6pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0; /* tracked capitals extract as "E X P E R I E N C E" in pdfminer-based parsers */
@@ -41,13 +41,13 @@ p { margin: 0 0 1.4mm; }
 .summary { text-align: left; }
 
 .comp { margin: 0; padding: 0; list-style: none; }
-.comp li { margin: 0 0 .5mm; }
+.comp li { margin: 0 0 .35mm; }
 .comp b { font-weight: 600; color: #111; }
 
 /* experience timeline: a hairline rail (border) with a dot per employer (filled) and per role (hollow).
    IMPORTANT: no position:relative/absolute on anything that contains text, or Chrome paints it after the rest of the page and the
    PDF text order (what ATS parsers read) gets scrambled. Dots are in-flow pseudo-elements pulled left with negative margins. */
-.company { margin: 0 0 2.1mm 1.2mm; padding-left: 4mm; border-left: .8pt solid #E0E0E0; }
+.company { margin: 0 0 1.8mm 1.2mm; padding-left: 4mm; border-left: .8pt solid #E0E0E0; }
 /* company and role lines are ONE run of text ("Company | dates"); a date pushed to the right edge is a separate column to pdfminer-style parsers,
    which then drop it in the middle of the next bullet. The dots are inline-blocks (no flex) for the same reason. */
 .company-head { break-after: avoid; margin: 0 0 .7mm; }
@@ -55,7 +55,7 @@ p { margin: 0 0 1.4mm; }
 .company-name { font-size: 10pt; font-weight: 700; color: #111; }
 .co-note { font-size: 7.6pt; font-style: italic; color: #777; }
 /* a role may continue on the next page between two bullets, but its title, dates and intro always stay together */
-.role { margin: 0 0 1.5mm; }
+.role { margin: 0 0 1mm; }
 .intro { break-after: avoid; }
 ul.b li { break-inside: avoid; }
 .role-head { break-after: avoid; margin: 0; }
@@ -64,7 +64,7 @@ ul.b li { break-inside: avoid; }
 .intro { font-style: italic; color: #3A3A3A; margin: .3mm 0 .7mm; }
 ul.b { list-style: none; margin: 0 0 .5mm 0; padding: 0; }
 /* bullet is in normal flow (inline-block, hanging via text-indent) so extraction order stays natural */
-ul.b li { margin: 0 0 .65mm; padding-left: 4.4mm; text-indent: -3.4mm; }
+ul.b li { margin: 0 0 .45mm; padding-left: 4.4mm; text-indent: -3.4mm; }
 ul.b li::before { content: "•"; display: inline-block; width: 3.4mm; text-indent: 0; }
 .tech { font-size: 8.2pt; color: #444; margin: .4mm 0 0; }
 .tech b { font-weight: 600; color: #222; }
